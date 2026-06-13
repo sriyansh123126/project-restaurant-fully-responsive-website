@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Bites Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav>
+            <h1 class="logo">🍽 Tasty Bites</h1>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                 🛒 Cart (<span id="cart-count">0</span>)
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Delicious Food For Every Mood</h2>
+            <p>Fresh ingredients, amazing taste, unforgettable experience.</p>
+            <button onclick="showMessage()">Order Now</button>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <h2>Our Special Menu</h2>
+
+        <div class="menu-controls">
+
+    <input
+        type="text"
+        id="search-food"
+        placeholder="🔍 Search food..."
+        onkeyup="searchFood()"
+    >
+
+    <div class="filter-buttons">
+
+        <button onclick="filterFood('all')">
+            All
+        </button>
+
+        <button onclick="filterFood('pizza')">
+            Pizza
+        </button>
+
+        <button onclick="filterFood('burger')">
+            Burger
+        </button>
+
+        <button onclick="filterFood('pasta')">
+            Pasta
+        </button>
+
+        <button onclick="filterFood('chinese')"> 
+            Chinese 
+        </button>
+
+        <button onclick="filterFood('dessert')">
+            Dessert 
+        </button>
+
+        <button onclick="filterFood('drinks')">
+            Drinks
+        </button>
+
+        <button onclick="filterFood('Samosa')">
+            Samosa
+        </button>
+
+
+
+    </div>
+
+
+
+        <div class="menu-container">
+
+            <div class="card" data-category="pizza">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="">
+                <h3>Pizza</h3>
+                <p>Cheesy loaded pizza with fresh toppings.</p>
+                <span>₹299</span>
+                <button class="add-cart-btn" onclick="addToCart('Pizza',299)">
+                   ADD +
+                </button>
+                <div class="review-box">
+
+                   <select id="rating-Pizza">
+                   <option value="5">⭐⭐⭐⭐⭐</option>
+                   <option value="4">⭐⭐⭐⭐</option>
+                   <option value="3">⭐⭐⭐</option>
+                   <option value="2">⭐⭐</option>
+                   <option value="1">⭐</option>
+                </select>
+
+               <input
+               type="text"
+               id="review-Pizza"
+               placeholder="Write Review"
+        >
+
+             <button onclick="addReview('Pizza')">
+                 Review
+             </button>
+
+             <ul id="reviews-Pizza"></ul>
+
+           </div>
+
+        </div>
+    
+
+            <div class="card" data-category="burger">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="">
+                <h3>Burger</h3>
+                <p>Juicy burger with crispy fries.</p>
+                <span>₹199</span>
+                <button class="add-cart-btn" onclick="addToCart('Burger',299)">
+                  ADD +
+                </button>
+                <div class="review-box">
+
+        <select id="rating-Burger">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-Burger"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Burger')">
+            Review
+        </button>
+
+        <ul id="reviews-Burger"></ul>
+
+    </div>
+
+</div>
+            
+
+            <div class="card" data-category="pasta">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500" alt="">
+                <h3>Pasta</h3>
+                <p>Creamy Italian pasta made fresh.</p>
+                <span>₹249</span>
+                <button class="add-cart-btn" onclick="addToCart('Pasta',299)">
+                    ADD +
+                </button> 
+                <div class="review-box">
+
+        <select id="rating-Pasta">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-Pasta"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Pasta')">
+            Review
+        </button>
+
+        <ul id="reviews-Pasta"></ul>
+
+    </div>
+
+</div>
+            
+
+            <div class="card" data-category="chinese">
+                 <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500" alt="">
+                 <h3>Noodles</h3>
+                 <p>Spicy Chinese noodles with fresh veggies.</p>
+                 <span>₹229</span>
+                 <button class="add-cart-btn" onclick="addToCart('Noodles',229)">
+                    ADD +
+                </button>
+                <div class="review-box">
+
+        <select id="rating-Noodles">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-Noodles"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Noodles')">
+            Review
+        </button>
+
+        <ul id="reviews-Noodles"></ul>
+
+    </div>
+
+</div>
+            
+
+            <div class="card" data-category="dessert">
+                 <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500" alt="">
+                 <h3>Chocolate Cake</h3>
+                 <p>Rich chocolate cake with creamy frosting.</p>
+                 <span>₹179</span>
+                 <button class="add-cart-btn" onclick="addToCart('Chocolate Cake',179)">
+                   ADD +
+                </button>
+                <div class="review-box">
+
+        <select id="rating-ChocolateCake">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-ChocolateCake"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Chocolate Cake')">
+            Review
+        </button>
+
+        <ul id="reviews-Chocolate Cake"></ul>
+
+    </div>
+
+</div>
+              
+
+            <div class="card" data-category="drinks">
+                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500" alt="">
+                <h3>Cold Coffee</h3>
+                <p>Chilled coffee topped with whipped cream.</p>
+                <span>₹149</span>
+                <button class="add-cart-btn" onclick="addToCart('Cold Coffee',149)">
+                  ADD +
+                </button>
+                <div class="review-box">
+
+        <select id="rating-ColdCoffee">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-ColdCoffee"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Cold Coffee')">
+            Review
+        </button>
+
+        <ul id="reviews-Cold Coffee'"></ul>
+
+    </div>
+
+</div>
+             
+
+            <div class="card" data-category="chinese">
+                 <img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=500" alt="">
+                 <h3>Japenese noddeles</h3>
+                 <p>Japenese noddeles with Juicy Thai Curry</p>
+                <span>₹149</span>
+                <button class="add-cart-btn" onclick="addToCart('Japenese noddeles',139)">
+                   ADD +
+                </button> 
+                <div class="review-box">
+
+        <select id="rating-Japenesenoddeles">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-Japenesenoddeles"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Japenese noddeles')">
+            Review
+        </button>
+
+        <ul id="reviews-Japenese noddeles"></ul>
+
+    </div>
+
+</div> 
+
+              
+
+            <div class="card" data-category="dessert">
+                 <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="">
+                 <h3>Vanilla Ice Cream</h3>
+                 <p>Creamy vanilla ice cream with chocolate topping.</p>
+                 <span>₹99</span>
+                 <button class="add-cart-btn" onclick="addToCart('Vanilla Ice Cream',99)">
+                   ADD +
+                 </button>
+                 <div class="review-box">
+
+        <select id="rating-VanillaIceCream">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-VanillaIceCream"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Vanilla Ice Cream')">
+            Review
+        </button>
+
+        <ul id="reviews-Vanilla Ice Cream"></ul>
+
+    </div>
+
+</div>
+
+             
+
+            <div class="card" data-category="dessert">
+                  <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500" alt="">
+                  <h3>Samosa</h3>
+                  <p>Hot and crispy Samosa filled with potato filling</p>
+                  <span>₹129</span>
+                  <button class="add-cart-btn" onclick="addToCart('Samosa',129)">
+                     ADD +
+                  </button>
+                  <div class="review-box">
+
+        <select id="rating-Samosa">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <input
+            type="text"
+            id="review-Samosa"
+            placeholder="Write Review"
+        >
+
+        <button onclick="addReview('Samosa')">
+            Review
+        </button>
+
+        <ul id="reviews-Samosa"></ul>
+
+    </div>
+</div>
+            
+
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>
+            Welcome to Tasty Bites! We serve high-quality food made from
+            fresh ingredients and prepared with love. Our mission is to
+            provide unforgettable dining experiences.
+        </p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Tasty Bites Restaurant | All Rights Reserved</p>
+    </footer>
+<div id="cart-sidebar" class="cart-sidebar" onclick="event.stopPropagation()">
+        <button class="close-cart" onclick="toggleCart()">
+        ✖
+        </button>
+
+    <h2>My Cart</h2>
+
+    <ul id="cart-items"></ul>
+
+    <div class="cart-footer">
+
+    <h3>
+        Total: ₹<span id="total-price">0</span>
+    </h3>
+
+    <div class="cart-buttons">
+
+        <button class="clear-cart-btn" onclick="clearCart()">
+            🗑 Clear
+        </button>
+        <div id="order-form" style="display:none;">
+            
+          <h3 style="margin-bottom:15px;color:#1ba672;">
+               🚚 Delivery Details
+          </h3>  
+
+    <input
+        type="text"
+        id="customer-name"
+        placeholder="👤 Enter Full Name"
+    >
+
+    <input
+         type="text"
+         id="customer-phone"
+         placeholder="📞 Enter Phone Number"
+
+    >
+
+    <textarea
+         id="customer-address"
+         placeholder="📍 Enter Delivery Address"
+    ></textarea>
+
+    <!--payment section-->
+    <h3>💳 Payment Method</h3>
+
+    <h3>💳 Payment Method</h3>
+
+<div class="payment-options">
+
+    <label class="payment-card">
+        <input type="radio" name="payment" value="Google Pay" checked>
+
+        <img src="https://cdn-icons-png.flaticon.com/512/5977/5977576.png">
+
+        <span>Google Pay</span>
+    </label>
+
+    <label class="payment-card">
+        <input type="radio" name="payment" value="PhonePe">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/825/825454.png">
+
+        <span>PhonePe</span>
+    </label>
+
+    <label class="payment-card">
+        <input type="radio" name="payment" value="Paytm">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968299.png">
+
+        <span>Paytm</span>
+    </label>
+
+    <label class="payment-card">
+        <input type="radio" name="payment" value="Cash on Delivery">
+
+        <span>💵 Cash on Delivery</span>
+    </label>
+
+</div>
+
+    
+
+</div>
+
+    <button onclick="placeOrder()">
+        Confirm Order
+    </button>
+    
+<!-- Order Tracking Section -->
+<div id="tracking-section" style="display:none;">
+
+    <h3>📦 Order Tracking</h3>
+
+    <div class="tracking-step active" id="step1">
+        ✅ Order Placed
+    </div>
+
+    <div class="tracking-step" id="step2">
+        👨‍🍳 Preparing Food
+    </div>
+
+    <div class="tracking-step" id="step3">
+        🚴 Out For Delivery
+    </div>
+
+    <div class="tracking-step" id="step4">
+        🎉 Delivered
+    </div>
+
+</div>
+
+</div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout →
+        </button>
+    </div>
+
+</div>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
